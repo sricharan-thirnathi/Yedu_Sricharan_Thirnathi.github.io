@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sricharan Yedu Thirnathi | Portfolio</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; scroll-behavior: smooth; }
+        
+        body { 
+            background-color: var(--bg-color); color: var(--text-primary); 
+            line-height: 1.6; overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .background-animation {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #172554);
+            background-size: 400% 400%; animation: gradientBG 15s ease infinite;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* Header & Navigation */
+        header {
+            position: fixed; width: 100%; top: 0; 
+            background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(12px); 
+            z-index: 1000; padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center; 
+            border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); }
+        
+        nav ul { display: flex; gap: 2rem; }
+        nav a:hover { color: var(--accent); }
+
+        /* Mobile Menu Button (Hidden on Desktop) */
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--text-primary); cursor: pointer; }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column; justify-content: center; 
+            padding: 0 10%; padding-top: 80px; /* Compensate for fixed header */
+        }
+        .hero h1 { 
+            font-size: 4rem; margin-bottom: 0.5rem; line-height: 1.1; 
+            background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero h2 { font-size: 2rem; color: var(--accent); margin-bottom: 1.5rem; height: 3rem; }
+        
+        .btn {
+            padding: 0.8rem 2rem; border: 2px solid var(--accent); color: var(--accent); 
+            border-radius: 5px; font-weight: bold; transition: 0.3s;
+        }
+        .btn:hover { background: var(--accent); color: #000; }
+
+        /* Sections */
+        section { padding: 5rem 10%; }
+        .section-title { font-size: 2.5rem; margin-bottom: 3rem; display: flex; align-items: center; gap: 1rem; }
+        .section-title::after { content: ""; display: block; height: 1px; width: 300px; background: #334155; }
+        .section-title span { color: var(--accent); }
+
+        /* Grids */
+        .skills-grid, .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        
+        /* Cards */
+        .card {
+            background: var(--card-bg); padding: 2rem; border-radius: 12px; 
+            border: 1px solid rgba(255,255,255,0.05); transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        
+        .tag { 
+            background: rgba(56, 189, 248, 0.1); color: var(--accent); padding: 0.4rem 0.8rem; 
+            border-radius: 20px; font-size: 0.85rem; margin-right: 0.5rem; margin-bottom: 0.5rem; display: inline-block;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero h2 { font-size: 1.3rem; }
+            section { padding: 4rem 5%; }
+            .section-title::after { width: 50px; } /* Shorten line on mobile */
+            
+            /* Mobile Navigation */
+            .menu-toggle { display: block; }
+            nav {
+                position: absolute; top: 100%; left: 0; width: 100%;
+                background: var(--bg-color); border-bottom: 1px solid #334155;
+                padding: 1rem 0;
+                display: none; /* Hidden by default */
+                flex-direction: column;
+            }
+            nav.active { display: flex; } /* Show when active */
+            nav ul { flex-direction: column; gap: 1.5rem; width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-animation"></div>
+
+    <header>
+        <div class="logo">Sricharan.Dev</div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="navbar">
+            <ul>
+                <li><a href="#about" onclick="toggleMenu()">About</a></li>
+                <li><a href="#skills" onclick="toggleMenu()">Skills</a></li>
+                <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
+                <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
+                <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div data-aos="fade-right">
+            <p style="color: var(--accent);">Hi, my name is</p>
+            <h1>Sricharan Yedu Thirnathi.</h1>
+        </div>
+        <h2 data-aos="fade-right" data-aos-delay="200"><span id="typed-output"></span></h2>
+        <div data-aos="fade-up" data-aos-delay="400">
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title" data-aos="fade-right"><span>01.</span> About Me</h2>
+        <div class="card" data-aos="fade-up">
+            <p>I am a Master's graduate with a comprehensive understanding of software development concepts. [cite_start]I engineer end-to-end software solutions with a focus on application architecture and cloud computing[cite: 5, 8].</p>
+            <br>
+            [cite_start]<p>Recently, I completed an internship focused on <strong>Microsoft AI Azure</strong> technologies, gaining hands-on experience in AI services and cloud deployment[cite: 14].</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title" data-aos="fade-right"><span>02.</span> Skills</h2>
+        <div class="skills-grid">
+            <div class="card" data-aos="flip-left">
+                <h3>Languages</h3>
+                <div style="margin-top: 1rem;">
+                    <span class="tag">Python</span> <span class="tag">Java</span> <span class="tag">C++</span> <span class="tag">JavaScript</span>
+                </div>
+            </div>
+            <div class="card" data-aos="flip-left" data-aos-delay="100">
+                <h3>Cloud (AWS)</h3>
+                <div style="margin-top: 1rem;">
+                    <span class="tag">EC2</span> <span class="tag">Lambda</span> <span class="tag">S3</span> <span class="tag">Cognito</span>
+                </div>
+            </div>
+            <div class="card" data-aos="flip-left" data-aos-delay="200">
+                <h3>Web</h3>
+                <div style="margin-top: 1rem;">
+                    <span class="tag">React JS</span> <span class="tag">Node JS</span> <span class="tag">Django REST</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title" data-aos="fade-right"><span>03.</span> Experience</h2>
+        <div class="card" data-aos="fade-up" style="margin-bottom: 2rem;">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                <h4>Microsoft AI Azure Intern</h4>
+                <span style="color: var(--accent);">05/2025 - 06/2025</span>
+            </div>
+            <p style="font-style: italic; margin-bottom: 1rem;">Edunet Foundation</p>
+            <ul style="list-style: disc; margin-left: 20px;">
+                [cite_start]<li>Built a machine learning-based web application to predict diseases from user-selected symptoms[cite: 40].</li>
+                [cite_start]<li>Achieved 100% accuracy on test data across 41 disease categories leveraging Random Forest[cite: 42].</li>
+            </ul>
+        </div>
+        <div class="card" data-aos="fade-up">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                <h4>Master's Research Thesis</h4>
+                <span style="color: var(--accent);">09/2022 - 05/2023</span>
+            </div>
+            <p style="font-style: italic; margin-bottom: 1rem;">Asian Institute of Technology</p>
+            <ul style="list-style: disc; margin-left: 20px;">
+                [cite_start]<li>Analyzed nationwide crime data from India (2001-2021) using statistical and machine learning methods[cite: 48].</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title" data-aos="fade-right"><span>04.</span> Projects</h2>
+        <div class="project-grid">
+            <div class="card" data-aos="zoom-in-up">
+                <h3>AI Symptom Disease Prediction</h3>
+                [cite_start]<p style="font-size: 0.9rem; color: var(--text-secondary); margin: 1rem 0;">Built a machine learning-based web application to predict diseases from user-selected symptoms[cite: 40].</p>
+                <div class="tag">Python</div><div class="tag">Scikit-learn</div><div class="tag">Streamlit</div>
+            </div>
+            <div class="card" data-aos="zoom-in-up" data-aos-delay="100">
+                <h3>RemindMe Application</h3>
+                [cite_start]<p style="font-size: 0.9rem; color: var(--text-secondary); margin: 1rem 0;">Built a task reminder application with shared session capabilities using Docker Swarm and Nginx[cite: 31, 32].</p>
+                <div class="tag">Django</div><div class="tag">Docker</div><div class="tag">Nginx</div>
+            </div>
+            <div class="card" data-aos="zoom-in-up" data-aos-delay="200">
+                <h3>"How is your code?"</h3>
+                [cite_start]<p style="font-size: 0.9rem; color: var(--text-secondary); margin: 1rem 0;">Developed a system to analyze students' programming submissions enabling instructors to identify trends[cite: 24].</p>
+                <div class="tag">Analytics</div><div class="tag">Moodle DB</div><div class="tag">Agile</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="text-align: center;">
+        <h2 style="margin-bottom: 1rem;">Get In Touch</h2>
+        <p style="margin-bottom: 2rem; color: var(--text-secondary);">Currently open for opportunities in Software Development.</p>
+        <a href="mailto:sricharanthirnathi@gmail.com" class="btn" style="font-size: 1.2rem;"><i class="fas fa-envelope"></i> Say Hello</a>
+        <div style="margin-top: 3rem; font-size: 2rem;">
+             <a href="#" style="margin: 0 1rem;"><i class="fab fa-github"></i></a>
+             <a href="#" style="margin: 0 1rem;"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        var typed = new Typed('#typed-output', {
+            strings: ["Software Developer", "Cloud Enthusiast", "ML Practitioner"],
+            typeSpeed: 50, backSpeed: 30, loop: true
+        });
+
+        // Mobile Menu Logic
+        function toggleMenu() {
+            const nav = document.getElementById('navbar');
+            nav.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
